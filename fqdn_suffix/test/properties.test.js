@@ -22,7 +22,8 @@ const randomCase = (s) => fc.array(fc.boolean(), { minLength: s.length, maxLengt
 
 // A hostname plus the normalized form psl works on.
 const hostname = fc.record({
-    labels: fc.array(label, { minLength: 0, maxLength: 5 }),
+    // Underscore labels: DMARC, DKIM and SRV names (_ldap._tcp.dc._msdcs.corp.lan).
+    labels: fc.array(fc.oneof(label, label.map((l) => `_${l}`)), { minLength: 0, maxLength: 5 }),
     suffix: fc.constantFrom(...SUFFIXES),
     dot: fc.boolean(),
     pad: fc.constantFrom('', ' ', '\n', '\t '),

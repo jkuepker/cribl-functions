@@ -116,6 +116,14 @@ test('unlisted suffix keeps the whole subdomain', () => {
         { tld: 'lan', sld: 'corp', domain: 'corp.lan', subdomain: null });
 });
 
+test('underscore labels (DMARC, DKIM, SRV) are kept in the subdomain', () => {
+    const conf = { srcField: 'host', dstField: 'fqdn' };
+    assert.deepEqual(run(conf, { host: 's1._domainkey.example.com' }).fqdn,
+        { tld: 'com', sld: 'example', domain: 'example.com', subdomain: 's1._domainkey' });
+    assert.deepEqual(run(conf, { host: '_ldap._tcp.dc._msdcs.corp.lan' }).fqdn,
+        { tld: 'lan', sld: 'corp', domain: 'corp.lan', subdomain: '_ldap._tcp.dc._msdcs' });
+});
+
 test('unlisted suffix with a punycode label returns an ASCII subdomain, like psl', () => {
     const e = run({ srcField: 'host', dstField: 'fqdn' }, { host: 'münchen.a.xn--mnchen-3ya.corp.lan' });
     assert.equal(e.fqdn.subdomain, 'xn--mnchen-3ya.a.xn--mnchen-3ya');
