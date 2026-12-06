@@ -17,7 +17,7 @@
         "overwrite": {
             "type": "boolean",
             "title": "Overwrite Existing Fields",
-            "description": "Overwrite existing event fields with extracted values. If set to No, existing field will be renamed as 'oldvalue'",
+            "description": "Replace the destination field if it already exists. If set to No, an existing object is merged with the extracted fields, and any other existing value is kept under 'oldvalue'.",
             "default": false
         }
     },
